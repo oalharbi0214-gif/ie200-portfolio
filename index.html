@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IE200 Portfolio – Osama Awad Al-Harbi</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Tajawal:wght@300;400;700;900&family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0e1a;
+  --surface: #111827;
+  --card: #161d2e;
+  --accent: #c8a96e;
+  --accent2: #4f9eff;
+  --text: #e8eaf0;
+  --muted: #8a94a6;
+  --border: rgba(200,169,110,0.18);
+  --glow: rgba(200,169,110,0.10);
+  --green: #4ade80;
+  --red: #f87171;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { background:var(--bg); color:var(--text); font-family:'Tajawal',sans-serif; line-height:1.7; overflow-x:hidden; }
+
+nav {
+  position:fixed; top:0; left:0; right:0; z-index:200;
+  display:flex; justify-content:space-between; align-items:center;
+  padding:1.1rem 3rem;
+  background:rgba(10,14,26,0.9); backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--border);
+}
+.nav-logo { font-family:'Montserrat',sans-serif; font-weight:800; font-size:.95rem; letter-spacing:.2em; color:var(--accent); text-transform:uppercase; }
+.nav-links { display:flex; gap:2rem; list-style:none; }
+.nav-links a { color:var(--muted); text-decoration:none; font-size:.88rem; font-weight:700; letter-spacing:.06em; transition:color .3s; }
+.nav-links a:hover { color:var(--accent); }
+
+.hero {
+  min-height:100vh; display:flex; flex-direction:column;
+  justify-content:center; align-items:center; text-align:center;
+  padding:8rem 2rem 4rem; position:relative; overflow:hidden;
+}
+.hero-bg {
+  position:absolute; inset:0;
+  background: radial-gradient(ellipse 70% 50% at 50% 60%, rgba(200,169,110,.07) 0%, transparent 70%),
+              radial-gradient(ellipse 40% 40% at 20% 30%, rgba(79,158,255,.05) 0%, transparent 60%);
+}
+.hero-badge {
+  display:inline-block; padding:.4rem 1.4rem;
+  border:1px solid var(--accent); border-radius:50px;
+  font-size:.72rem; font-weight:800; letter-spacing:.22em; color:var(--accent);
+  text-transform:uppercase; margin-bottom:2rem; animation:fadeUp .8s ease both;
+}
+.hero h1 { font-family:'Playfair Display',serif; font-size:clamp(2.5rem,7vw,5.5rem); font-weight:900; line-height:1.1; margin-bottom:1rem; animation:fadeUp .8s .15s ease both; }
+.hero h1 span { color:var(--accent); }
+.hero-sub { font-size:1.05rem; color:var(--muted); max-width:480px; margin:0 auto 2.5rem; animation:fadeUp .8s .3s ease both; font-weight:300; }
+.hero-divider { width:80px; height:2px; background:linear-gradient(90deg,transparent,var(--accent),transparent); margin:0 auto 2.5rem; animation:fadeUp .8s .4s ease both; }
+.hero-stats { display:flex; gap:4rem; animation:fadeUp .8s .5s ease both; }
+.stat { text-align:center; }
+.stat-num { font-family:'Playfair Display',serif; font-size:2.5rem; color:var(--accent); font-weight:900; display:block; }
+.stat-label { font-size:.72rem; color:var(--muted); letter-spacing:.12em; text-transform:uppercase; }
+
+section { padding:5rem 2rem; max-width:1100px; margin:0 auto; }
+.section-header { text-align:center; margin-bottom:3.5rem; }
+.section-tag { font-size:.7rem; font-weight:800; letter-spacing:.25em; text-transform:uppercase; color:var(--accent); display:block; margin-bottom:.6rem; }
+.section-title { font-family:'Playfair Display',serif; font-size:clamp(2rem,4vw,2.8rem); font-weight:900; margin-bottom:.8rem; }
+.section-desc { color:var(--muted); max-width:520px; margin:0 auto; font-weight:300; font-size:.95rem; }
+
+.cards-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:1.4rem; }
+
+.card {
+  background:var(--card); border:1px solid var(--border);
+  border-radius:16px; padding:2rem; position:relative; overflow:hidden;
+  cursor:pointer; transition:transform .3s,border-color .3s,box-shadow .3s;
+}
+.card::before {
+  content:''; position:absolute; top:0;left:0;right:0; height:2px;
+  background:linear-gradient(90deg,transparent,var(--accent),transparent);
+  opacity:0; transition:opacity .3s;
+}
+.card:hover { transform:translateY(-5px); border-color:rgba(200,169,110,.4); box-shadow:0 20px 50px rgba(0,0,0,.4),0 0 30px var(--glow); }
+.card:hover::before { opacity:1; }
+.card-writing::before { background:linear-gradient(90deg,transparent,var(--accent2),transparent); }
+.card-writing:hover { border-color:rgba(79,158,255,.35); box-shadow:0 20px 50px rgba(0,0,0,.4),0 0 30px rgba(79,158,255,.08); }
+
+.card-number { font-family:'Montserrat',sans-serif; font-size:.65rem; font-weight:800; letter-spacing:.2em; color:var(--accent); text-transform:uppercase; margin-bottom:.9rem; display:flex; align-items:center; gap:.5rem; }
+.card-number::after { content:''; flex:1; height:1px; background:var(--border); }
+.card-writing .card-number { color:var(--accent2); }
+.card h3 { font-family:'Playfair Display',serif; font-size:1.2rem; margin-bottom:.6rem; font-weight:700; }
+.card p { color:var(--muted); font-size:.88rem; font-weight:300; line-height:1.7; }
+
+.card-status {
+  position:absolute; top:1.2rem; left:1.2rem;
+  font-size:.63rem; font-weight:800; letter-spacing:.1em; text-transform:uppercase;
+  padding:.2rem .7rem; border-radius:50px;
+}
+.status-empty { background:rgba(138,148,166,.1); color:var(--muted); border:1px solid rgba(138,148,166,.2); }
+.status-filled { background:rgba(74,222,128,.1); color:var(--green); border:1px solid rgba(74,222,128,.25); }
+
+.card-grade-preview {
+  margin-top:1rem; padding-top:1rem; border-top:1px solid var(--border);
+  display:flex; align-items:center; justify-content:space-between;
+}
+.grade-label { font-size:.72rem; color:var(--muted); }
+.grade-value { font-family:'Montserrat',sans-serif; font-weight:800; font-size:1.1rem; color:var(--muted); }
+.grade-value.high { color:var(--green); }
+.grade-value.mid { color:#fbbf24; }
+.grade-value.low { color:var(--red); }
+
+.card-open-btn {
+  margin-top:1.2rem; width:100%; background:transparent;
+  border:1px solid var(--border); border-radius:10px;
+  padding:.65rem; color:var(--muted); font-family:'Tajawal',sans-serif;
+  font-size:.85rem; cursor:pointer; transition:all .3s;
+}
+.card-open-btn:hover { background:rgba(200,169,110,.08); border-color:var(--accent); color:var(--accent); }
+.card-writing .card-open-btn:hover { background:rgba(79,158,255,.08); border-color:var(--accent2); color:var(--accent2); }
+
+/* MODAL */
+.modal-overlay {
+  display:none; position:fixed; inset:0; z-index:500;
+  background:rgba(0,0,0,.8); backdrop-filter:blur(8px);
+  align-items:center; justify-content:center; padding:1.5rem;
+}
+.modal-overlay.open { display:flex; }
+.modal {
+  background:var(--surface); border:1px solid var(--border);
+  border-radius:20px; width:100%; max-width:680px;
+  max-height:90vh; overflow-y:auto;
+  padding:2.5rem; position:relative;
+  animation:modalIn .3s ease;
+}
+@keyframes modalIn { from{opacity:0;transform:scale(.95) translateY(20px)} to{opacity:1;transform:scale(1) translateY(0)} }
+.modal-close {
+  position:absolute; top:1.2rem; left:1.2rem;
+  background:rgba(255,255,255,.06); border:1px solid var(--border);
+  border-radius:8px; width:36px; height:36px;
+  color:var(--muted); font-size:1.1rem; cursor:pointer;
+  display:flex; align-items:center; justify-content:center; transition:all .2s;
+}
+.modal-close:hover { background:rgba(255,80,80,.1); color:var(--red); border-color:var(--red); }
+.modal-tag { font-size:.68rem; font-weight:800; letter-spacing:.22em; text-transform:uppercase; color:var(--accent); margin-bottom:.5rem; display:block; }
+.modal-tag.w { color:var(--accent2); }
+.modal-title { font-family:'Playfair Display',serif; font-size:1.7rem; font-weight:900; margin-bottom:.5rem; }
+.modal-desc { color:var(--muted); font-size:.9rem; font-weight:300; margin-bottom:2rem; padding-bottom:1.5rem; border-bottom:1px solid var(--border); }
+.modal-lbl { font-size:.72rem; font-weight:800; letter-spacing:.15em; text-transform:uppercase; color:var(--accent); margin-bottom:.5rem; display:block; }
+.modal-lbl.w { color:var(--accent2); }
+.modal textarea, .modal input[type=text], .modal input[type=number] {
+  width:100%; background:var(--card); border:1px solid var(--border);
+  border-radius:10px; padding:.85rem 1rem; color:var(--text);
+  font-family:'Tajawal',sans-serif; font-size:.95rem; resize:vertical;
+  outline:none; transition:border-color .3s,box-shadow .3s; direction:rtl; margin-bottom:1.4rem;
+}
+.modal textarea:focus, .modal input:focus { border-color:var(--accent); box-shadow:0 0 0 3px rgba(200,169,110,.1); }
+.modal.mw textarea:focus, .modal.mw input:focus { border-color:var(--accent2); box-shadow:0 0 0 3px rgba(79,158,255,.1); }
+
+.file-drop {
+  border:2px dashed var(--border); border-radius:12px;
+  padding:1.8rem; text-align:center; cursor:pointer;
+  transition:all .3s; margin-bottom:1.4rem; position:relative;
+}
+.file-drop:hover, .file-drop.drag { border-color:var(--accent); background:rgba(200,169,110,.04); }
+.file-drop.w:hover { border-color:var(--accent2); background:rgba(79,158,255,.04); }
+.file-drop input[type=file] { position:absolute; inset:0; opacity:0; cursor:pointer; width:100%; height:100%; }
+.file-drop-icon { font-size:1.8rem; margin-bottom:.4rem; }
+.file-drop-text { color:var(--muted); font-size:.88rem; }
+.file-drop-text strong { color:var(--text); }
+.file-list { display:flex; flex-direction:column; gap:.4rem; margin-bottom:1rem; }
+.file-chip {
+  display:flex; align-items:center; gap:.5rem;
+  background:var(--card); border:1px solid var(--border); border-radius:8px;
+  padding:.4rem .8rem; font-size:.8rem;
+}
+.file-chip-name { color:var(--text); flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.file-chip-size { color:var(--muted); font-size:.72rem; }
+.file-chip-del { background:none; border:none; color:var(--red); cursor:pointer; font-size:.9rem; padding:0 .2rem; }
+.grade-row { display:flex; align-items:center; gap:1rem; margin-bottom:1.4rem; flex-wrap:wrap; }
+.grade-row input[type=number] { max-width:90px; margin-bottom:0; text-align:center; }
+.grade-row span { color:var(--muted); font-size:.9rem; }
+#gradePercent { font-weight:800; margin-right:auto; font-size:1rem; }
+.modal-save {
+  width:100%; padding:1rem; border:none; border-radius:12px;
+  background:linear-gradient(135deg,var(--accent),#a8893e);
+  color:#0a0e1a; font-family:'Tajawal',sans-serif;
+  font-weight:900; font-size:1rem; cursor:pointer;
+  transition:transform .2s,box-shadow .2s;
+}
+.modal-save:hover { transform:translateY(-2px); box-shadow:0 8px 25px rgba(200,169,110,.35); }
+.modal.mw .modal-save { background:linear-gradient(135deg,var(--accent2),#2563eb); }
+.modal.mw .modal-save:hover { box-shadow:0 8px 25px rgba(79,158,255,.35); }
+
+/* NOTES */
+#notes { padding:5rem 2rem; max-width:860px; margin:0 auto; }
+.notes-box {
+  background:var(--card); border:1px solid var(--border);
+  border-radius:22px; padding:3rem; position:relative; overflow:hidden;
+}
+.notes-box::after { content:''; position:absolute; bottom:0;left:0;right:0; height:3px; background:linear-gradient(90deg,transparent,var(--accent2),var(--accent),transparent); }
+.notes-intro { color:var(--muted); font-size:.92rem; margin-bottom:2rem; font-weight:300; }
+.notes-form { display:flex; flex-direction:column; gap:1rem; }
+.form-row { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+.form-group { display:flex; flex-direction:column; gap:.4rem; }
+.form-group label { font-size:.72rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:var(--accent); }
+.form-group input, .form-group textarea, .form-group select {
+  background:var(--surface); border:1px solid var(--border); border-radius:10px;
+  padding:.8rem 1rem; color:var(--text); font-family:'Tajawal',sans-serif;
+  font-size:.92rem; resize:vertical; outline:none; transition:border-color .3s,box-shadow .3s; direction:rtl;
+}
+.form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color:var(--accent); box-shadow:0 0 0 3px rgba(200,169,110,.1); }
+.form-group select option { background:var(--surface); }
+.btn-add {
+  align-self:flex-end; background:linear-gradient(135deg,var(--accent),#a8893e);
+  color:#0a0e1a; border:none; border-radius:12px; padding:.85rem 2.2rem;
+  font-family:'Tajawal',sans-serif; font-weight:900; font-size:.95rem; cursor:pointer; transition:transform .2s,box-shadow .2s;
+}
+.btn-add:hover { transform:translateY(-2px); box-shadow:0 8px 25px rgba(200,169,110,.35); }
+.notes-list { margin-top:2rem; display:flex; flex-direction:column; gap:.9rem; }
+.note-item {
+  background:var(--surface); border:1px solid var(--border); border-radius:12px;
+  padding:1.1rem 1.4rem; display:flex; justify-content:space-between; align-items:flex-start; gap:1rem;
+  animation:fadeUp .4s ease both;
+}
+.note-item-body { flex:1; }
+.note-item-week { font-size:.68rem; font-weight:800; letter-spacing:.15em; color:var(--accent); text-transform:uppercase; margin-bottom:.25rem; }
+.note-item-topic { font-weight:700; margin-bottom:.25rem; }
+.note-item-content { font-size:.86rem; color:var(--muted); font-weight:300; }
+.note-delete { background:none; border:1px solid rgba(255,80,80,.2); border-radius:8px; color:rgba(255,80,80,.5); cursor:pointer; padding:.28rem .6rem; font-size:.78rem; transition:all .2s; white-space:nowrap; }
+.note-delete:hover { background:rgba(255,80,80,.1); color:#ff5050; border-color:#ff5050; }
+.empty-notes { text-align:center; padding:2rem; color:var(--muted); font-size:.88rem; font-weight:300; }
+
+footer { text-align:center; padding:3rem 2rem; border-top:1px solid var(--border); color:var(--muted); font-size:.8rem; letter-spacing:.07em; }
+footer span { color:var(--accent); }
+
+@keyframes fadeUp { from{opacity:0;transform:translateY(28px)} to{opacity:1;transform:translateY(0)} }
+.reveal { opacity:0; transform:translateY(30px); transition:opacity .7s ease,transform .7s ease; }
+.reveal.visible { opacity:1; transform:translateY(0); }
+
+.toast {
+  position:fixed; bottom:2rem; right:2rem; z-index:999;
+  background:var(--green); color:#0a0e1a; font-weight:800; font-size:.9rem;
+  padding:.8rem 1.8rem; border-radius:12px;
+  opacity:0; transform:translateY(20px); pointer-events:none; transition:all .4s;
+}
+.toast.show { opacity:1; transform:translateY(0); }
+
+@media(max-width:700px){
+  nav{padding:1rem 1.2rem;} .nav-links{gap:1rem;}
+  .hero-stats{gap:2rem;} .form-row{grid-template-columns:1fr;}
+  .notes-box{padding:1.8rem;} .btn-add{align-self:stretch;text-align:center;}
+  .modal{padding:1.8rem;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">IE200 · Portfolio</div>
+  <ul class="nav-links">
+    <li><a href="#speaking">Speaking</a></li>
+    <li><a href="#writing">Writing</a></li>
+    <li><a href="#notes">ملاحظاتي</a></li>
+  </ul>
+</nav>
+
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-badge">Course Portfolio · IE200</div>
+  <h1>Osama Awad<br><span>Al-Harbi</span></h1>
+  <p class="hero-sub">English for Engineers · IE200<br>Speaking & Writing Portfolio</p>
+  <div class="hero-divider"></div>
+  <div class="hero-stats">
+    <div class="stat"><span class="stat-num">5</span><span class="stat-label">Speaking</span></div>
+    <div class="stat"><span class="stat-num">5</span><span class="stat-label">Writing</span></div>
+    <div class="stat"><span class="stat-num">IE200</span><span class="stat-label">Course</span></div>
+  </div>
+</div>
+
+<section id="speaking">
+  <div class="section-header reveal">
+    <span class="section-tag">Exercises</span>
+    <h2 class="section-title">Speaking Tasks</h2>
+    <p class="section-desc">اضغط على أي تمرين لتكتب ملاحظاتك، ترفع ملفاتك، وتسجّل درجتك.</p>
+  </div>
+  <div class="cards-grid" id="speakingCards"></div>
+</section>
+
+<section id="writing">
+  <div class="section-header reveal">
+    <span class="section-tag">Exercises</span>
+    <h2 class="section-title">Writing Tasks</h2>
+    <p class="section-desc">اضغط على أي تمرين لتكتب ملاحظاتك، ترفع ملفاتك، وتسجّل درجتك.</p>
+  </div>
+  <div class="cards-grid" id="writingCards"></div>
+</section>
+
+<section id="notes">
+  <div class="section-header reveal">
+    <span class="section-tag">Personal Section</span>
+    <h2 class="section-title">ملاحظات الكورس</h2>
+    <p class="section-desc">أضف ما تم أخذه في كل أسبوع — مرجعك الشخصي لـ IE200</p>
+  </div>
+  <div class="notes-box reveal">
+    <p class="notes-intro">سجّل المواضيع والأهداف التعليمية لكل أسبوع من أسابيع الكورس.</p>
+    <div class="notes-form">
+      <div class="form-row">
+        <div class="form-group">
+          <label>الأسبوع</label>
+          <select id="noteWeek">
+            <option value="">— اختر —</option>
+            <option>Week 1</option><option>Week 2</option><option>Week 3</option>
+            <option>Week 4</option><option>Week 5</option><option>Week 6</option>
+            <option>Week 7</option><option>Week 8</option><option>Week 9</option>
+            <option>Week 10</option><option>Week 11</option><option>Week 12</option>
+            <option>Week 13</option><option>Week 14</option><option>Week 15</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>الموضوع</label>
+          <input type="text" id="noteTopic" placeholder="مثال: Vocabulary – Engineering Terms">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>المحتوى</label>
+        <textarea id="noteContent" rows="3" placeholder="اكتب هنا ما تم أخذه..."></textarea>
+      </div>
+      <button class="btn-add" onclick="addNote()">＋ إضافة ملاحظة</button>
+    </div>
+    <div class="notes-list" id="notesList"></div>
+  </div>
+</section>
+
+<footer>
+  <p>Osama Awad Al-Harbi &nbsp;·&nbsp; <span>IE200</span> &nbsp;·&nbsp; English for Engineers</p>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="overlay" onclick="bgClose(event)">
+  <div class="modal" id="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <span class="modal-tag" id="mTag"></span>
+    <h2 class="modal-title" id="mTitle"></h2>
+    <p class="modal-desc" id="mDesc"></p>
+
+    <span class="modal-lbl" id="lbl1">📝 ملاحظاتك على التمرين</span>
+    <textarea id="mNotes" rows="4" placeholder="اكتب ملاحظاتك، تعليقاتك، أو ما تعلمته من هذا التمرين..."></textarea>
+
+    <span class="modal-lbl" id="lbl2">📎 رفع الملفات</span>
+    <div class="file-drop" id="fDrop">
+      <input type="file" multiple id="fInput" onchange="handleFiles(event)">
+      <div class="file-drop-icon">📂</div>
+      <div class="file-drop-text"><strong>اسحب الملفات هنا</strong> أو اضغط للاختيار<br><small style="color:var(--muted)">PDF, DOCX, MP3, MP4, …</small></div>
+    </div>
+    <div class="file-list" id="fList"></div>
+
+    <span class="modal-lbl" id="lbl3">🎯 درجة التمرين</span>
+    <div class="grade-row">
+      <input type="number" id="mGrade" min="0" max="100" placeholder="0" oninput="calcPct()">
+      <span>من</span>
+      <input type="number" id="mMax" min="1" max="100" value="100" placeholder="100" oninput="calcPct()" style="max-width:80px;">
+      <span>درجة</span>
+      <span id="gradePercent"></span>
+    </div>
+
+    <button class="modal-save" onclick="saveModal()">حفظ ✓</button>
+  </div>
+</div>
+
+<div class="toast" id="toast">تم الحفظ بنجاح ✓</div>
+
+<script>
+const SX = [
+  {id:'s1',title:'Self-Introduction',desc:'تعريف شفهي بالنفس بمدة دقيقتين يشمل الاسم، التخصص، الجامعة، والأهداف المهنية. يركز على الطلاقة والنطق والبنية المنظمة.'},
+  {id:'s2',title:'Describing a Process',desc:'شرح شفهي لعملية هندسية أو تقنية خطوة بخطوة. يركز على لغة التسلسل: first, then, after that, finally.'},
+  {id:'s3',title:'Problem–Solution Talk',desc:'حديث 3 دقائق يحدد مشكلة هندسية حقيقية ويقترح حلاً عملياً. يطور التفكير النقدي ومهارات الإقناع الشفهي.'},
+  {id:'s4',title:'Mini Presentation',desc:'عرض 4–5 دقائق منفرداً أو بالشراكة على موضوع هندسي. يتضمن مقدمة، عرضاً، وخاتمة مع التدرب على الأسئلة.'},
+  {id:'s5',title:'Discussion & Debate',desc:'نقاش جماعي منظم حول قضية تقنية معاصرة. يركز على عبارات الموافقة، الاعتراض، وإدارة أدوار الحديث.'},
+];
+const WX = [
+  {id:'w1',title:'Formal Email',desc:'كتابة إيميل مهني في سياق هندسي. يشمل السطر التعريفي، التحية، النبرة الرسمية، والخاتمة المناسبة.'},
+  {id:'w2',title:'Process Description Paragraph',desc:'فقرة منظمة تصف عملية تقنية خطوة بخطوة. تركز على المبني للمجهول والروابط التسلسلية والمصطلحات الدقيقة.'},
+  {id:'w3',title:'Problem–Solution Essay',desc:'مقال قصير من فقرتين يحدد مشكلة هندسية أو بيئية ويقترح حلاً محدداً قابلاً للتطبيق.'},
+  {id:'w4',title:'Summary & Paraphrase',desc:'قراءة نص تقني قصير وكتابة ملخص بكلماتك الخاصة. يتدرب على تجنب الانتحال واستخدام أفعال الإبلاغ.'},
+  {id:'w5',title:'Lab / Technical Report',desc:'كتابة تقرير تقني مبسّط يحتوي على: الهدف، المعدات، الإجراءات، النتائج، والخلاصة.'},
+];
+
+function gd(id){try{return JSON.parse(localStorage.getItem('ie200_'+id)||'{}')}catch(e){return{}}}
+function sd(id,v){localStorage.setItem('ie200_'+id,JSON.stringify(v))}
+function gn(){try{return JSON.parse(localStorage.getItem('ie200_notes')||'[]')}catch(e){return[]}}
+function sn(v){localStorage.setItem('ie200_notes',JSON.stringify(v))}
+
+function gc(g,m){
+  if(g===''||g===null||g===undefined)return'';
+  const p=(g/m)*100;
+  return p>=80?'high':p>=60?'mid':'low';
+}
+
+function renderCards(){
+  const sg=document.getElementById('speakingCards');
+  const wg=document.getElementById('writingCards');
+  sg.innerHTML=''; wg.innerHTML='';
+  SX.forEach((ex,i)=>{
+    const d=gd(ex.id);
+    const has=d.notes||d.grade!==undefined||d.files?.length;
+    const g=d.grade; const m=d.max||100;
+    sg.innerHTML+=cardHTML(ex,i,'Speaking','',has,g,m);
+  });
+  WX.forEach((ex,i)=>{
+    const d=gd(ex.id);
+    const has=d.notes||d.grade!==undefined||d.files?.length;
+    const g=d.grade; const m=d.max||100;
+    wg.innerHTML+=cardHTML(ex,i,'Writing','card-writing',has,g,m);
+  });
+  observeReveal();
+}
+
+function cardHTML(ex,i,type,cls,has,g,m){
+  const num=String(i+1).padStart(2,'0');
+  const gClass=gc(g,m);
+  const gText=(g!==undefined&&g!=='')?g+'/'+m:'—';
+  return`<div class="card ${cls} reveal" onclick="openModal('${ex.id}','${type.toLowerCase()}')">
+    <span class="card-status ${has?'status-filled':'status-empty'}">${has?'✓ مكتمل':'فارغ'}</span>
+    <div class="card-number">${type} · ${num}</div>
+    <h3>${ex.title}</h3>
+    <p>${ex.desc}</p>
+    <div class="card-grade-preview">
+      <span class="grade-label">الدرجة</span>
+      <span class="grade-value ${gClass}">${gText}</span>
+    </div>
+    <button class="card-open-btn">فتح التمرين ←</button>
+  </div>`;
+}
+
+let cId='', cType='', cFiles=[];
+
+function openModal(id,type){
+  cId=id; cType=type;
+  const ex=(type==='speaking'?SX:WX).find(e=>e.id===id);
+  const d=gd(id);
+  cFiles=d.files||[];
+  const isW=type==='writing';
+  const modal=document.getElementById('modal');
+  modal.className='modal'+(isW?' mw':'');
+  document.getElementById('mTag').className='modal-tag'+(isW?' w':'');
+  document.getElementById('lbl1').className='modal-lbl'+(isW?' w':'');
+  document.getElementById('lbl2').className='modal-lbl'+(isW?' w':'');
+  document.getElementById('lbl3').className='modal-lbl'+(isW?' w':'');
+  document.getElementById('fDrop').className='file-drop'+(isW?' w':'');
+  document.getElementById('mTag').textContent=(isW?'Writing':'Speaking')+' Exercise';
+  document.getElementById('mTitle').textContent=ex.title;
+  document.getElementById('mDesc').textContent=ex.desc;
+  document.getElementById('mNotes').value=d.notes||'';
+  document.getElementById('mGrade').value=d.grade!==undefined?d.grade:'';
+  document.getElementById('mMax').value=d.max||100;
+  renderFList(); calcPct();
+  document.getElementById('overlay').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+
+function closeModal(){
+  document.getElementById('overlay').classList.remove('open');
+  document.body.style.overflow='';
+}
+
+function bgClose(e){if(e.target===document.getElementById('overlay'))closeModal();}
+
+function handleFiles(e){
+  Array.from(e.target.files).forEach(f=>cFiles.push({name:f.name,size:f.size}));
+  renderFList(); e.target.value='';
+}
+
+function removeFile(i){cFiles.splice(i,1);renderFList();}
+
+function renderFList(){
+  const el=document.getElementById('fList');
+  el.innerHTML=cFiles.map((f,i)=>`
+    <div class="file-chip">
+      <span>📄</span>
+      <span class="file-chip-name">${f.name}</span>
+      <span class="file-chip-size">${(f.size/1024).toFixed(1)} KB</span>
+      <button class="file-chip-del" onclick="removeFile(${i})">✕</button>
+    </div>`).join('');
+}
+
+function calcPct(){
+  const g=document.getElementById('mGrade').value;
+  const m=parseFloat(document.getElementById('mMax').value)||100;
+  const el=document.getElementById('gradePercent');
+  if(g===''){el.textContent='';return;}
+  const p=Math.round((g/m)*100);
+  el.textContent=p+'%';
+  el.style.color=p>=80?'var(--green)':p>=60?'#fbbf24':'var(--red)';
+}
+
+function saveModal(){
+  const notes=document.getElementById('mNotes').value;
+  const grade=document.getElementById('mGrade').value;
+  const max=parseFloat(document.getElementById('mMax').value)||100;
+  sd(cId,{notes,grade:grade!==''?Number(grade):undefined,max,files:cFiles});
+  closeModal(); renderCards(); showToast();
+}
+
+function showToast(){
+  const t=document.getElementById('toast');
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2500);
+}
+
+function addNote(){
+  const week=document.getElementById('noteWeek').value;
+  const topic=document.getElementById('noteTopic').value.trim();
+  const content=document.getElementById('noteContent').value.trim();
+  if(!content){alert('الرجاء كتابة محتوى الملاحظة.');return;}
+  const notes=gn(); notes.unshift({week,topic,content}); sn(notes); renderNotes();
+  document.getElementById('noteWeek').value='';
+  document.getElementById('noteTopic').value='';
+  document.getElementById('noteContent').value='';
+}
+
+function deleteNote(i){
+  if(confirm('هل تريد حذف هذه الملاحظة؟')){const n=gn();n.splice(i,1);sn(n);renderNotes();}
+}
+
+function renderNotes(){
+  const list=document.getElementById('notesList');
+  const notes=gn();
+  if(!notes.length){list.innerHTML='<div class="empty-notes">لا توجد ملاحظات بعد. ابدأ بإضافة أول ملاحظة ⬆</div>';return;}
+  list.innerHTML=notes.map((n,i)=>`
+    <div class="note-item">
+      <div class="note-item-body">
+        <div class="note-item-week">${n.week||'—'}</div>
+        <div class="note-item-topic">${n.topic||'بدون عنوان'}</div>
+        <div class="note-item-content">${n.content}</div>
+      </div>
+      <button class="note-delete" onclick="deleteNote(${i})">حذف ✕</button>
+    </div>`).join('');
+}
+
+function observeReveal(){
+  const obs=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});
+  },{threshold:.1});
+  document.querySelectorAll('.reveal:not(.visible)').forEach(el=>obs.observe(el));
+}
+
+renderCards(); renderNotes(); observeReveal();
+</script>
+</body>
+</html>
